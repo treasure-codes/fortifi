@@ -15,12 +15,12 @@ const FOX_MESSAGES = [
 ];
 
 const POPULAR_BANKS = [
-  { name: "Chase", icon: "🏦" },
-  { name: "Bank of America", icon: "🏛️" },
-  { name: "Wells Fargo", icon: "🐴" },
-  { name: "Citi", icon: "🌐" },
-  { name: "Capital One", icon: "💳" },
-  { name: "TD Bank", icon: "🍀" },
+  { name: "Chase", domain: "chase.com", color: "#117ACA" },
+  { name: "Bank of America", domain: "bankofamerica.com", color: "#012169" },
+  { name: "Wells Fargo", domain: "wellsfargo.com", color: "#D71E28" },
+  { name: "Citi", domain: "citi.com", color: "#003B70" },
+  { name: "Capital One", domain: "capitalone.com", color: "#004977" },
+  { name: "TD Bank", domain: "td.com", color: "#2D8C3C" },
 ];
 
 export default function OnboardingPage() {
@@ -122,7 +122,7 @@ export default function OnboardingPage() {
         className="flex items-start gap-3 mb-8"
       >
         <div className="shrink-0 fox-float">
-          <Image src="/mascot.png" alt="Fort the Fox" width={52} height={52} />
+          <Image src="/fort-fox.png" alt="Fort the Fox" width={52} height={52} />
         </div>
         <div
           className="rounded-2xl rounded-tl-none px-4 py-3 text-sm leading-relaxed flex-1"
@@ -366,12 +366,23 @@ export default function OnboardingPage() {
                         className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:opacity-90 text-left"
                         style={{ background: "#0C1829", border: "1px solid #1A2F50" }}
                       >
-                        <span className="text-2xl">{bank.icon}</span>
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 overflow-hidden"
+                          style={{ background: "#fff" }}
+                        >
+                          <img
+                            src={`https://logo.clearbit.com/${bank.domain}`}
+                            alt={bank.name}
+                            width={24}
+                            height={24}
+                            className="object-contain"
+                            crossOrigin="anonymous"
+                          />
+                        </div>
                         <span className="font-medium text-sm" style={{ color: "#EEF4FF" }}>{bank.name}</span>
                         {connectingBank && selectedBank === bank.name ? (
-                          <span className="ml-auto text-xs" style={{ color: "#2563EB" }}>Connecting…</span>
+                          <span className="ml-auto text-xs" style={{ color: "#2563EB" }}>Connecting...</span>
                         ) : (
-                          <span className="ml-auto" style={{ color: "#1A2F50" }}>›</span>
+                          <span className="ml-auto text-sm font-medium" style={{ color: "#1A2F50" }}>{">"}</span>
                         )}
                       </button>
                     ))}

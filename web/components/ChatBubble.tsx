@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { ChatMessage } from "@/types";
 
 interface Props {
@@ -12,16 +13,15 @@ export default function ChatBubble({ message, onActionClick }: Props) {
   return (
     <div className={`flex ${isUser ? "justify-end" : "justify-start"} mb-4`}>
       {!isUser && (
-        <div
-          className="w-8 h-8 rounded-full flex items-center justify-center mr-2 shrink-0 text-base self-end"
+        <div className="w-8 h-8 rounded-full flex items-center justify-center mr-2 shrink-0 self-end overflow-hidden"
           style={{ background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.25)" }}
         >
-          🦊
+          <Image src="/fort-fox.png" alt="Fort" width={24} height={24} />
         </div>
       )}
       <div className={`max-w-[80%] ${isUser ? "items-end" : "items-start"} flex flex-col gap-2`}>
         <div
-          className="rounded-2xl px-4 py-3 text-sm leading-relaxed"
+          className="rounded-2xl px-4 py-3 text-sm leading-relaxed break-words"
           style={
             isUser
               ? { background: "#2563EB", color: "#fff", borderBottomRightRadius: "4px" }
@@ -52,11 +52,10 @@ export default function ChatBubble({ message, onActionClick }: Props) {
 export function TypingIndicator() {
   return (
     <div className="flex justify-start mb-4">
-      <div
-        className="w-8 h-8 rounded-full flex items-center justify-center mr-2 shrink-0 text-base"
+      <div className="w-8 h-8 rounded-full flex items-center justify-center mr-2 shrink-0 overflow-hidden"
         style={{ background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.25)" }}
       >
-        🦊
+        <Image src="/fort-fox.png" alt="Fort" width={24} height={24} />
       </div>
       <div
         className="rounded-2xl px-4 py-3 flex items-center gap-1.5"

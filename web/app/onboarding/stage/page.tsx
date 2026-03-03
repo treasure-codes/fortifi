@@ -51,7 +51,7 @@ function StageRevealContent() {
           <motion.div variants={item} className="text-center mb-8">
             <div className="flex justify-center mb-4">
               <div className="fox-float">
-                <Image src="/mascot.png" alt="Fort the Fox" width={72} height={72} />
+                <Image src="/fort-fox.png" alt="Fort the Fox" width={72} height={72} />
               </div>
             </div>
             <motion.div

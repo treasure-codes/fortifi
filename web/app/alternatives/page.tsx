@@ -90,8 +90,8 @@ function AlternativesContent() {
               transition={{ delay: i * 0.1 }}
               className="rounded-2xl p-5"
               style={{
-                background: alt.id === "D" ? "rgba(239,68,68,0.04)" : "#0C1829",
-                border: `1px solid ${alt.id === "D" ? "rgba(239,68,68,0.15)" : "#1A2F50"}`,
+                background: alt.action === "proceed_anyway" || alt.id === "D" ? "rgba(239,68,68,0.04)" : "#0C1829",
+                border: `1px solid ${alt.action === "proceed_anyway" || alt.id === "D" ? "rgba(239,68,68,0.15)" : "#1A2F50"}`,
               }}
             >
               <div className="flex items-center gap-3 mb-3">
@@ -119,12 +119,12 @@ function AlternativesContent() {
                 disabled={selecting !== null}
                 className="w-full py-3 rounded-xl font-semibold text-sm transition-all disabled:opacity-60"
                 style={
-                  alt.id === "D"
+                  alt.action === "proceed_anyway" || alt.id === "D"
                     ? { background: "#1A2F50", color: "#7B9CC4" }
                     : { background: "#2563EB", color: "#fff" }
                 }
               >
-                {selecting === alt.id ? "Applying..." : alt.id === "D" ? "Proceed Anyway" : "Choose This Path"}
+                {selecting === alt.id ? "Applying..." : (alt.action === "proceed_anyway" || alt.id === "D") ? "Proceed Anyway" : "Choose This Path"}
               </button>
             </motion.div>
           ))}

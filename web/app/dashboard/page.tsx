@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { useGropalStore } from "@/store";
+import { useFortiFiStore } from "@/store";
 import { api } from "@/services/api";
 import type { TapCheckResponse } from "@/types";
 import Navigation from "@/components/Navigation";
@@ -99,7 +99,7 @@ function AskFortVoiceCard() {
     >
       {/* Header */}
       <div className="flex items-center gap-2 mb-5">
-        <span className="text-base">🦊</span>
+        <Image src="/fort-fox.png" alt="Fort" width={28} height={28} />
         <p className="text-sm font-bold" style={{ color: "#EEF4FF" }}>Ask Fort</p>
         <span className="text-xs ml-auto px-2 py-0.5 rounded-full" style={{ background: "rgba(37,99,235,0.15)", color: "#60A5FA" }}>
           AI
@@ -146,7 +146,11 @@ function AskFortVoiceCard() {
             }}
             aria-label={isListening ? "Stop listening" : "Tap to speak to Fort"}
           >
-            {isListening ? "⏹" : "🎤"}
+            {isListening ? (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#EF4444"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            )}
           </motion.button>
         </div>
 
@@ -215,9 +219,8 @@ function AskFortVoiceCard() {
   );
 }
 
-// ─── Empty goal state with Fort the Fox ───────────────────────────────────────
-// Empty goal state with Fort the Fox
-function EmptyGoalState({ onAddGoal }: { onAddGoal: () => void }) {
+// ─── Empty goal state with Fort the Fox ─────────────────────────────────────
+function EmptyGoalState({ onAddGoal }: { onAddGoal: (goalText?: string) => void }) {
   const [goalInput, setGoalInput] = useState("");
 
   return (
@@ -229,13 +232,13 @@ function EmptyGoalState({ onAddGoal }: { onAddGoal: () => void }) {
       style={{ background: "#0C1829", border: "1px solid #1A2F50" }}
     >
       <div className="flex justify-center mb-3 fox-float">
-        <Image src="/mascot.png" alt="Fort the Fox" width={64} height={64} />
+        <Image src="/fort-chart.png" alt="Fort the Fox pointing at a chart" width={80} height={80} />
       </div>
       <h3 className="font-bold text-lg mb-1" style={{ color: "#EEF4FF" }}>
         What are you working toward?
       </h3>
       <p className="text-sm mb-5" style={{ color: "#7B9CC4" }}>
-        Tell me your goal — anything goes. I&apos;ll build you a route.
+        Tell me your goal -- anything goes. I&apos;ll build you a route.
       </p>
       <textarea
         rows={2}
@@ -251,14 +254,15 @@ function EmptyGoalState({ onAddGoal }: { onAddGoal: () => void }) {
       />
       <div className="flex gap-2">
         <button
-          onClick={() => goalInput.trim() && onAddGoal()}
-          className="flex-1 py-3 rounded-xl font-semibold text-sm transition-all"
+          onClick={() => goalInput.trim() && onAddGoal(goalInput.trim())}
+          disabled={!goalInput.trim()}
+          className="flex-1 py-3 rounded-xl font-semibold text-sm transition-all disabled:opacity-40"
           style={{ background: "#2563EB", color: "#fff" }}
         >
-          Set this goal →
+          {"Set this goal ->"}
         </button>
         <button
-          onClick={onAddGoal}
+          onClick={() => onAddGoal()}
           className="py-3 px-4 rounded-xl text-sm font-medium"
           style={{ background: "#0C1829", border: "1px solid #1A2F50", color: "#7B9CC4" }}
         >
@@ -271,7 +275,7 @@ function EmptyGoalState({ onAddGoal }: { onAddGoal: () => void }) {
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { user, goals, setUser, setGoals } = useGropalStore();
+  const { user, goals, setUser, setGoals } = useFortiFiStore();
   const [loading, setLoading] = useState(true);
   const [xpToast, setXpToast] = useState<{ amount: number; message: string } | null>(null);
   const [tapScenarioOpen, setTapScenarioOpen] = useState(false);
@@ -281,7 +285,7 @@ export default function DashboardPage() {
 
   const userId =
     typeof window !== "undefined"
-      ? localStorage.getItem("fortifi_user_id") || localStorage.getItem("gropal_user_id") || MARCUS_ID
+      ? localStorage.getItem("fortifi_user_id") || MARCUS_ID
       : MARCUS_ID;
 
   const load = useCallback(async () => {
@@ -499,7 +503,10 @@ export default function DashboardPage() {
                 <GoalCard key={goal.id} goal={goal} />
               ))
             ) : (
-              <EmptyGoalState onAddGoal={() => router.push("/gps")} />
+              <EmptyGoalState onAddGoal={(goalText) => {
+                const params = goalText ? `?goal=${encodeURIComponent(goalText)}` : "";
+                router.push(`/gps${params}`);
+              }} />
             )}
           </motion.div>
 

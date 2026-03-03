@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { useGropalStore } from "@/store";
+import Image from "next/image";
+import { useFortiFiStore } from "@/store";
 import { api } from "@/services/api";
 import Navigation from "@/components/Navigation";
 import GoalCard from "@/components/GoalCard";
@@ -12,7 +13,7 @@ import type { Goal } from "@/types";
 const MARCUS_ID = "user_marcus_001";
 
 export default function GPSPage() {
-  const { goals, setGoals } = useGropalStore();
+  const { goals, setGoals } = useFortiFiStore();
   const [loading, setLoading] = useState(true);
   const [recalculating, setRecalculating] = useState(false);
   const [summary, setSummary] = useState<string | null>(null);
@@ -20,7 +21,7 @@ export default function GPSPage() {
 
   const userId =
     typeof window !== "undefined"
-      ? localStorage.getItem("fortifi_user_id") || localStorage.getItem("gropal_user_id") || MARCUS_ID
+      ? localStorage.getItem("fortifi_user_id") || MARCUS_ID
       : MARCUS_ID;
 
   const load = useCallback(async () => {
@@ -84,8 +85,11 @@ export default function GPSPage() {
         goals.map((g) => <GoalCard key={g.id} goal={g} />)
       ) : (
         <div className="text-center py-16">
-          <p className="text-[#7B9CC4] mb-2">No goals yet.</p>
-          <p className="text-sm text-[#6B7280]">Add your first goal to start your GPS.</p>
+          <div className="flex justify-center mb-4 fox-float">
+            <Image src="/fort-chart.png" alt="Fort the Fox with chart" width={100} height={100} />
+          </div>
+          <p className="text-[#EEF4FF] font-semibold mb-2">No goals yet</p>
+          <p className="text-sm text-[#7B9CC4]">Tell Fort what you are working toward and he will build your route.</p>
         </div>
       )}
 

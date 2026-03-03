@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect, useCallback, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSearchParams } from "next/navigation";
-import { useGropalStore } from "@/store";
+import Image from "next/image";
+import { useFortiFiStore } from "@/store";
 import { api } from "@/services/api";
 import type { ChatMessage } from "@/types";
 import ChatBubble, { TypingIndicator } from "@/components/ChatBubble";
@@ -38,7 +39,7 @@ const SUGGESTED_PROMPTS = [
 
 // ─── Main content — wrapped in Suspense for useSearchParams ──────────────────
 function AskPageContent() {
-  const { chatHistory, addChatMessage, clearChat } = useGropalStore();
+  const { chatHistory, addChatMessage, clearChat } = useFortiFiStore();
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [isListening, setIsListening] = useState(false);
@@ -52,7 +53,7 @@ function AskPageContent() {
   const userId =
     typeof window !== "undefined"
       ? localStorage.getItem("fortifi_user_id") ||
-        localStorage.getItem("gropal_user_id") ||
+        
         MARCUS_ID
       : MARCUS_ID;
 
@@ -168,13 +169,13 @@ function AskPageContent() {
       >
         <div className="flex items-center gap-3">
           <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-xl"
+            className="w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden"
             style={{
               background: "rgba(37,99,235,0.15)",
               border: "1px solid rgba(37,99,235,0.25)",
             }}
           >
-            🦊
+            <Image src="/fort-fox.png" alt="Fort" width={28} height={28} />
           </div>
           <div>
             <p className="font-bold text-sm" style={{ color: "#EEF4FF" }}>
@@ -206,7 +207,9 @@ function AskPageContent() {
             className="flex flex-col items-center justify-center min-h-[60vh] text-center px-2"
           >
             {/* Floating Fort */}
-            <div className="fox-float text-5xl mb-2">🦊</div>
+            <div className="fox-float mb-2">
+              <Image src="/fort-laptop.png" alt="Fort the Fox with laptop" width={100} height={100} />
+            </div>
             <p
               className="text-lg font-bold mb-1"
               style={{ color: "#EEF4FF" }}
@@ -256,7 +259,11 @@ function AskPageContent() {
                 }}
                 aria-label={isListening ? "Stop" : "Tap to speak"}
               >
-                {isListening ? "⏹" : "🎤"}
+                {isListening ? (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="#EF4444"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+                ) : (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                )}
               </motion.button>
             </div>
 
@@ -396,7 +403,11 @@ function AskPageContent() {
             }}
             aria-label={isListening ? "Stop" : "Speak"}
           >
-            {isListening ? "⏹" : "🎤"}
+            {isListening ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#EF4444"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            )}
           </motion.button>
 
           {/* Send */}

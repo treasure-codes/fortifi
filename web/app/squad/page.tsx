@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { useGropalStore } from "@/store";
+import Image from "next/image";
+import { useFortiFiStore } from "@/store";
 import { api } from "@/services/api";
 import Navigation from "@/components/Navigation";
 import { CardSkeleton } from "@/components/SkeletonLoader";
@@ -20,13 +21,13 @@ const STAGE_COLORS: Record<string, string> = {
 };
 
 export default function SquadPage() {
-  const { squad, setSquad } = useGropalStore();
+  const { squad, setSquad } = useFortiFiStore();
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
 
   const userId =
     typeof window !== "undefined"
-      ? localStorage.getItem("fortifi_user_id") || localStorage.getItem("gropal_user_id") || MARCUS_ID
+      ? localStorage.getItem("fortifi_user_id") || MARCUS_ID
       : MARCUS_ID;
 
   const load = useCallback(async () => {
@@ -42,7 +43,7 @@ export default function SquadPage() {
 
   const copyInvite = () => {
     if (!squad) return;
-    navigator.clipboard.writeText(`Join my Gropal squad with code: ${squad.join_code}`);
+    navigator.clipboard.writeText(`Join my FortiFi squad with code: ${squad.join_code}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -136,6 +137,9 @@ export default function SquadPage() {
       ) : (
         <div className="space-y-3">
           <div className="rounded-2xl p-6 text-center" style={{ background: "#0C1829", border: "1px solid #1A2F50" }}>
+            <div className="flex justify-center mb-3">
+              <Image src="/fort-fox.png" alt="Fort the Fox" width={56} height={56} className="fox-float" />
+            </div>
             <p className="text-lg font-bold text-[#EEF4FF] mb-2">Join a Squad</p>
             <p className="text-sm text-[#7B9CC4] mb-4">Enter a code from a friend to join their squad.</p>
             <input

@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * {
   box-sizing: border-box;
@@ -105,6 +105,12 @@ input[type="range"]::-webkit-slider-thumb {
   animation: transcriptIn 0.2s ease-out forwards;
 }
 
+/* ─── Bounce-dot for typing indicator ────────────── */
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: scale(0); }
+  40%            { transform: scale(1); }
+}
+
 /* ─── Smooth step transitions ────────────────────── */
 .step-enter {
   opacity: 0;
@@ -114,4 +120,21 @@ input[type="range"]::-webkit-slider-thumb {
   opacity: 1;
   transform: translateX(0);
   transition: all 0.35s ease-out;
+}
+
+/* ─── Focus rings — accessibility ────────────────── */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ─── Word break for long content ────────────────── */
+.break-words {
+  overflow-wrap: break-word;
+  word-break: break-word;
 }

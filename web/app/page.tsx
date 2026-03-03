@@ -29,33 +29,22 @@ export default function LandingPage() {
         transition={{ duration: 0.55 }}
         className="max-w-sm w-full relative z-10"
       >
-        {/* Logo */}
+        {/* Logo + Wordmark */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex justify-center mb-4"
+          className="flex flex-col items-center mb-2"
         >
           <Image
-            src="/logo.png"
+            src="/fortifi-logo.png"
             alt="FortiFi"
-            width={72}
-            height={72}
-            className="rounded-2xl"
+            width={160}
+            height={160}
+            className="mb-0"
             priority
           />
         </motion.div>
-
-        {/* Wordmark */}
-        <motion.h1
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.25 }}
-          className="text-4xl font-extrabold mb-1 tracking-tight"
-          style={{ color: "#EEF4FF" }}
-        >
-          FortiFi
-        </motion.h1>
 
         {/* Mascot + speech bubble */}
         <motion.div
@@ -64,12 +53,12 @@ export default function LandingPage() {
           transition={{ delay: 0.35 }}
           className="flex items-center justify-center gap-3 my-6"
         >
-          <div className="fox-float">
+          <div className="fox-float shrink-0">
             <Image
-              src="/mascot.png"
+              src="/fort-fox.png"
               alt="Fort the Fox"
-              width={64}
-              height={64}
+              width={72}
+              height={72}
               priority
             />
           </div>
@@ -77,7 +66,7 @@ export default function LandingPage() {
             className="text-left rounded-2xl rounded-bl-none px-4 py-3 text-sm relative"
             style={{ background: "#0C1829", border: "1px solid #1A2F50" }}
           >
-            <p style={{ color: "#EEF4FF" }}>Hey! I&apos;m Fort 🦊</p>
+            <p style={{ color: "#EEF4FF" }}>Hey! I&apos;m Fort</p>
             <p style={{ color: "#7B9CC4" }}>Let&apos;s build your financial fortress.</p>
           </div>
         </motion.div>

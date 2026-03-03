@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useGropalStore } from "@/store";
+import Image from "next/image";
+import { useFortiFiStore } from "@/store";
 import { api } from "@/services/api";
 import Navigation from "@/components/Navigation";
 import XPBadge from "@/components/XPBadge";
@@ -21,7 +22,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 };
 
 export default function BuildsPage() {
-  const { habits, setHabits, completeHabit } = useGropalStore();
+  const { habits, setHabits, completeHabit } = useFortiFiStore();
   const [loading, setLoading] = useState(true);
   const [streakDays, setStreakDays] = useState(0);
   const [streakMessage, setStreakMessage] = useState("");
@@ -30,7 +31,7 @@ export default function BuildsPage() {
 
   const userId =
     typeof window !== "undefined"
-      ? localStorage.getItem("fortifi_user_id") || localStorage.getItem("gropal_user_id") || MARCUS_ID
+      ? localStorage.getItem("fortifi_user_id") || MARCUS_ID
       : MARCUS_ID;
 
   const load = useCallback(async () => {
@@ -103,7 +104,10 @@ export default function BuildsPage() {
           className="rounded-2xl p-4 mb-5 text-center"
           style={{ background: "rgba(34,197,94,0.08)", border: "1px solid rgba(34,197,94,0.3)" }}
         >
-          <p className="text-lg font-bold" style={{ color: "#22C55E" }}>🎉 All done for today!</p>
+          <div className="flex justify-center mb-2">
+            <Image src="/fort-fox.png" alt="Fort celebrating" width={56} height={56} className="fox-float" />
+          </div>
+          <p className="text-lg font-bold" style={{ color: "#22C55E" }}>All done for today!</p>
           <p className="text-xs text-[#7B9CC4] mt-1">Come back tomorrow to keep your streak alive.</p>
         </motion.div>
       )}

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { User, Goal, Habit, Squad, ChatMessage } from "@/types";
 
-interface GropalStore {
+interface FortiFiStore {
   user: User | null;
   goals: Goal[];
   habits: Habit[];
@@ -22,7 +22,7 @@ interface GropalStore {
   setActiveModal: (modal: string | null) => void;
 }
 
-export const useGropalStore = create<GropalStore>((set) => ({
+export const useFortiFiStore = create<FortiFiStore>((set) => ({
   user: null,
   goals: [],
   habits: [],

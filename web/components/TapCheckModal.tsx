@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import type { TapCheckResponse } from "@/types";
 import ProgressBar from "./ProgressBar";
 
@@ -17,11 +18,15 @@ export default function TapCheckModal({ result, onPause, onProceed, onAdjust, on
   const [countdown, setCountdown] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!result.show_alternatives) return;
+    // Countdown only applies to the 3-button grid (non-alternatives view)
+    if (result.show_alternatives) return;
     setCountdown(8);
     const interval = setInterval(() => {
       setCountdown((c) => {
-        if (c === null || c <= 1) { clearInterval(interval); return null; }
+        if (c === null || c <= 1) {
+          clearInterval(interval);
+          return null;
+        }
         return c - 1;
       });
     }, 1000);
@@ -40,7 +45,7 @@ export default function TapCheckModal({ result, onPause, onProceed, onAdjust, on
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       >
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} role="presentation" aria-hidden="true" />
         <motion.div
           className="relative w-full max-w-lg rounded-t-3xl overflow-hidden"
           style={{ background: "#0C1829", border: "1px solid #1A2F50" }}
@@ -53,11 +58,10 @@ export default function TapCheckModal({ result, onPause, onProceed, onAdjust, on
             <div className="w-10 h-1 rounded-full mx-auto mb-6" style={{ background: "#1A2F50" }} />
 
             <div className="flex items-center gap-4 mb-5">
-              <div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl"
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center overflow-hidden shrink-0"
                 style={{ background: "#1A2F50" }}
               >
-                💳
+                <Image src="/fort-shield.png" alt="Fort Risk Shield" width={40} height={40} />
               </div>
               <div>
                 <p className="font-semibold text-lg" style={{ color: "#EEF4FF" }}>{result.merchant}</p>
